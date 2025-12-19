@@ -2,8 +2,15 @@ const Employee = require("./models/Employee")
 const User = require("./models/User")
 const jwt = require("jsonwebtoken")
 const { AuthenticationError, ForbiddenError } = require("apollo-server-express")
+const dotenv = require("dotenv")
+
+dotenv.config()
 
 const JWT_SECRET = process.env.JWT_SECRET || "your-secret-key-change-in-production"
+
+if (!process.env.JWT_SECRET) {
+  console.warn("⚠️  WARNING: JWT_SECRET not set in environment variables. Using default (not secure for production!)")
+}
 
 function getUserId(context) {
   if (!context.user) {

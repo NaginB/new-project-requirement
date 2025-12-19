@@ -7,10 +7,7 @@ dotenv.config()
 
 async function run() {
   const mongoUrl = process.env.MONGO_URL || "mongodb://127.0.0.1:27017/ultraship_test"
-  await mongoose.connect(mongoUrl, {
-    useNewUrlParser: true,
-    useUnifiedTopology: true
-  })
+  await mongoose.connect(mongoUrl)
 
   console.log("Clearing existing data...")
   // Clear all existing data first
