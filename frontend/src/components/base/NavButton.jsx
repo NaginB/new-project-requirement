@@ -16,8 +16,8 @@ function NavButton({ label, active, subItems, onClick }) {
           }
         }}
       >
-        <span className="nav-indicator" />
-        <span className="nav-label">{label}</span>
+      <span className="nav-indicator" />
+      <span className="nav-label">{label}</span>
         {hasSubItems && (
           <span className={`nav-arrow ${expanded ? "nav-arrow-expanded" : ""}`}>
             ▶
@@ -36,7 +36,7 @@ function NavButton({ label, active, subItems, onClick }) {
               }}
             >
               {item.label}
-            </button>
+    </button>
           ))}
         </div>
       )}

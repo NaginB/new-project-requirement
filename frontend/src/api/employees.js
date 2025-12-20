@@ -8,13 +8,13 @@ export const EMPLOYEES_QUERY = gql`
   ) {
     employees(filter: $filter, pagination: $pagination, sort: $sort) {
       employees {
-        id
-        name
-        age
-        className
-        subjects
-        attendance
-        flagged
+      id
+      name
+      age
+      className
+      subjects
+      attendance
+      flagged
       }
       totalCount
       page

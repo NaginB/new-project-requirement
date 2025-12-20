@@ -12,11 +12,11 @@ function TopBar({ onToggleMenu, search, onSearchChange, user, onLogout }) {
       </div>
       <div className="topbar-right">
         {search !== undefined && onSearchChange && (
-          <TextInput
-            placeholder="Search by name or team"
-            value={search}
-            onChange={e => onSearchChange(e.target.value)}
-          />
+        <TextInput
+          placeholder="Search by name or team"
+          value={search}
+          onChange={e => onSearchChange(e.target.value)}
+        />
         )}
         {user && (
           <div className="topbar-user">

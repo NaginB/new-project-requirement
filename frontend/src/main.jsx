@@ -81,9 +81,9 @@ const client = new ApolloClient({
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <BrowserRouter>
-      <ApolloProvider client={client}>
-        <App />
-      </ApolloProvider>
+    <ApolloProvider client={client}>
+      <App />
+    </ApolloProvider>
     </BrowserRouter>
   </React.StrictMode>
 )

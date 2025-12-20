@@ -37,7 +37,7 @@ function EmployeeDetail({ employee, onEdit, onFlag, onDelete, isAdmin }) {
             onClick={onFlag}
           />
           {isAdmin && (
-            <PrimaryButton label="Delete" tone="danger" onClick={onDelete} />
+          <PrimaryButton label="Delete" tone="danger" onClick={onDelete} />
           )}
         </div>
       </div>

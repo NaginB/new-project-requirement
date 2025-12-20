@@ -23,7 +23,7 @@ function App() {
     const storedUser = localStorage.getItem("user")
     if (storedUser) {
       setUser(JSON.parse(storedUser))
-    } else {
+      } else {
       setUser(null)
     }
   }, [location.pathname])
@@ -86,7 +86,7 @@ function App() {
               <Employees />
             </PrivateRoute>
           }
-        />
+      />
         <Route
           path="/reports/:type"
           element={
