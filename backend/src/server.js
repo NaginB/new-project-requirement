@@ -16,13 +16,11 @@ const app = express()
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
 
-// CORS configuration
-const corsOptions = {
-  origin: process.env.FRONTEND_URL || "http://localhost:5173",
-  credentials: true
-}
-
-app.use(cors(corsOptions))
+// CORS configuration - Allow all origins
+app.use(cors({
+  origin: "*",
+  credentials: false
+}))
 
 const JWT_SECRET = process.env.JWT_SECRET || "your-secret-key-change-in-production"
 
