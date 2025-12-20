@@ -15,7 +15,7 @@ import App from "./App"
 import "./styles.css"
 
 const httpLink = createHttpLink({
-  uri: "http://localhost:4000/graphql"
+  uri: "https://new-project-requirement.vercel.app/graphql"
 })
 
 const authLink = setContext((_, { headers }) => {
@@ -33,12 +33,12 @@ const errorLink = onError(({ graphQLErrors, networkError }) => {
   if (graphQLErrors) {
     graphQLErrors.forEach(({ message, locations, path, extensions }) => {
       // Show toast error for each GraphQL error
-      const errorMessage = extensions?.code === "UNAUTHENTICATED" 
+      const errorMessage = extensions?.code === "UNAUTHENTICATED"
         ? "Session expired. Please login again."
         : message || "An error occurred"
-      
+
       toast.error(errorMessage)
-      
+
       // If unauthorized, clear token and redirect to login
       if (extensions?.code === "UNAUTHENTICATED" || extensions?.code === "FORBIDDEN") {
         localStorage.removeItem("token")
@@ -52,7 +52,7 @@ const errorLink = onError(({ graphQLErrors, networkError }) => {
     // Show toast error for network errors
     const errorMessage = networkError.message || "Network error. Please check your connection."
     toast.error(errorMessage)
-    
+
     // If 401 or 403, clear token and redirect
     if (networkError.statusCode === 401 || networkError.statusCode === 403) {
       localStorage.removeItem("token")
@@ -81,9 +81,9 @@ const client = new ApolloClient({
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <BrowserRouter>
-    <ApolloProvider client={client}>
-      <App />
-    </ApolloProvider>
+      <ApolloProvider client={client}>
+        <App />
+      </ApolloProvider>
     </BrowserRouter>
   </React.StrictMode>
 )
